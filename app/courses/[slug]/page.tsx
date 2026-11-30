@@ -73,7 +73,11 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
 
           <aside className="relative overflow-hidden rounded-card bg-ink p-6 text-white after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:bg-yellow lg:sticky lg:top-24">
             <p className="m-0 font-display text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9a9aa2]">Price</p>
-            <p className="mb-1 mt-1 font-num text-[40px] font-black leading-none tracking-[-0.03em] text-yellow tabular">{formatUSD(course.priceUSD)}</p>
+            <p className="mb-1 mt-1 font-num text-[40px] font-black leading-none tracking-[-0.03em] text-yellow tabular">
+              {formatUSD(course.priceUSD)}
+              {course.priceUnit && <span className="font-sans text-[16px] font-bold tracking-normal text-white">{course.priceUnit}</span>}
+            </p>
+            {course.priceDetail && <p className="mb-1 text-[14px] font-bold text-white">{course.priceDetail}</p>}
             <p className="mb-5 text-[13px] text-[#9a9aa2]">Pay in USD or your local currency at checkout</p>
             <BuyButton full />
             <ul className="mb-1 mt-5 flex list-none flex-col gap-2.5 p-0 text-[13.5px] text-[#ececf0]">

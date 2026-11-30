@@ -1,7 +1,7 @@
-// Renders the shareable images for a Daily Nugget from its front matter `banner` block.
-//   npm run nugget:render              -> today's nugget (by local date)
-//   npm run nugget:render 2026-11-27   -> a specific nugget (file name without .md)
-// Writes public/nuggets/<slug>-feed.png (1080x1350, 4:5 post) and <slug>-story.png (1080x1920, story/status).
+// Renders the shareable images for a YouTube Updates post from its front matter `banner` block.
+//   npm run updates:render              -> today's post (by local date)
+//   npm run updates:render 2026-11-27   -> a specific post (file name without .md)
+// Writes public/youtube-updates/<slug>-feed.png (1080x1350, 4:5 post) and <slug>-story.png (1080x1920, story/status).
 // Needs Microsoft Edge (Windows). Set EDGE_PATH to use another Chromium browser.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -13,8 +13,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(here);
 const local = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const slug = process.argv[2] ?? local;
-const mdPath = path.join(root, "content", "nuggets", `${slug}.md`);
-if (!fs.existsSync(mdPath)) throw new Error(`No nugget at content/nuggets/${slug}.md`);
+const mdPath = path.join(root, "content", "updates", `${slug}.md`);
+if (!fs.existsSync(mdPath)) throw new Error(`No post at content/updates/${slug}.md`);
 
 const { data } = matter(fs.readFileSync(mdPath, "utf8"));
 const b = data.banner;
@@ -29,7 +29,7 @@ const points = b.points
 
 const template = fs.readFileSync(path.join(here, "banner-template.html"), "utf8");
 const edge = process.env.EDGE_PATH ?? "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-const outDir = path.join(root, "public", "nuggets");
+const outDir = path.join(root, "public", "youtube-updates");
 fs.mkdirSync(outDir, { recursive: true });
 
 for (const [mode, height] of [["feed", 1350], ["story", 1920]]) {
@@ -37,7 +37,8 @@ for (const [mode, height] of [["feed", 1350], ["story", 1920]]) {
     .replace("{{MODE}}", mode)
     .replace("{{GHOST}}", esc(b.ghost ?? b.points.length))
     .replace("{{DATE}}", esc(dateLabel))
-    .replace("{{KICKER}}", esc(b.kicker ?? "Today's YouTube nugget"))
+    .replace("{{KICKER}}", esc(b.kicker ?? "Today's YouTube update"))
+    .replace("{{TAG}}", data.category === "Success nugget" ? "Success Nugget" : "YouTube Update")
     .replace("{{HEADLINE}}", esc(b.headline))
     .replace("{{HIGHLIGHT}}", esc(b.highlight ?? ""))
     .replace("{{POINTS}}", points);
@@ -50,5 +51,5 @@ for (const [mode, height] of [["feed", 1350], ["story", 1920]]) {
   } finally {
     fs.rmSync(tmp, { force: true });
   }
-  console.log(`wrote public/nuggets/${slug}-${mode}.png`);
+  console.log(`wrote public/youtube-updates/${slug}-${mode}.png`);
 }

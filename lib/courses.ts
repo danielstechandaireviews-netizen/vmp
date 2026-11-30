@@ -5,7 +5,8 @@ import { marked } from "marked";
 
 // Products sold on our Selfany store, one Markdown file each in content/courses/.
 // The file name is the URL slug: content/courses/foo.md -> /courses/foo.
-// Front matter: title, kind (course | service), order, priceUSD, image, selfany (product URL), summary.
+// Front matter: title, kind (course | service), order, priceUSD, image, selfany (product URL), summary,
+// and optionally priceUnit ("/month") and priceDetail ("for 3 months · $840 total") for recurring prices.
 
 const DIR = path.join(process.cwd(), "content", "courses");
 
@@ -19,6 +20,10 @@ export type CourseMeta = {
   kind: CourseKind;
   order: number;
   priceUSD: number;
+  /** Optional billing unit shown after the price, e.g. "/month". */
+  priceUnit?: string;
+  /** Optional line under the price, e.g. "for 3 months · $840 total". */
+  priceDetail?: string;
   image: string;
   selfany: string;
   summary: string;
@@ -43,6 +48,8 @@ function read(slug: string): { meta: CourseMeta; body: string } {
       kind: data.kind === "service" ? "service" : "course",
       order: Number(data.order ?? 99),
       priceUSD: Number(data.priceUSD),
+      priceUnit: data.priceUnit ? String(data.priceUnit) : undefined,
+      priceDetail: data.priceDetail ? String(data.priceDetail) : undefined,
       image: String(data.image),
       selfany: String(data.selfany),
       summary: String(data.summary),

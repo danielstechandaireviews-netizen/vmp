@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "serve:static": "node server.js",
-    "nugget:render": "node nuggets/render.mjs",
-    "nugget:prune": "node nuggets/prune.mjs"
+    "updates:render": "node updates/render.mjs",
+    "updates:prune": "node updates/prune.mjs"
   },
   "dependencies": {
     "dotenv": "^16.4.5",

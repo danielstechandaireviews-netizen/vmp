@@ -1,14 +1,14 @@
-// Deletes Daily Nuggets older than 90 days (their Markdown and images).
-//   npm run nugget:prune
+// Deletes YouTube Updates posts older than 90 days (their Markdown and images).
+//   npm run updates:prune
 // The site already stops showing them after 90 days; this keeps the repo tidy.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DAYS = 90; // keep in sync with NUGGET_DAYS in lib/nuggets.ts
+const DAYS = 90; // keep in sync with UPDATE_DAYS in lib/updates.ts
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const md = path.join(root, "content", "nuggets");
-const img = path.join(root, "public", "nuggets");
+const md = path.join(root, "content", "updates");
+const img = path.join(root, "public", "youtube-updates");
 
 const cutoff = new Date();
 cutoff.setUTCDate(cutoff.getUTCDate() - DAYS);

@@ -4,6 +4,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/nuggets",
+      "destination": "/youtube-updates",
+      "permanent": true
+    },
+    {
+      "source": "/nuggets/:path*",
+      "destination": "/youtube-updates/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/internal/(.*)",

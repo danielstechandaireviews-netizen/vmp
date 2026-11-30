@@ -5,21 +5,21 @@ import { Icon } from "@/components/Icon";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { toolMetadata } from "@/components/ToolLayout";
 import { formatDate } from "@/lib/blog";
-import { EXPIRY_SCRIPT, getActiveNuggets, getNugget } from "@/lib/nuggets";
+import { BASE_PATH, EXPIRY_SCRIPT, getActiveUpdates, getUpdate } from "@/lib/updates";
 import { SITE_URL } from "@/lib/packages";
 
 export const dynamicParams = false;
 
-// Static export needs at least one path; "none" renders the 404 page when no nugget is live.
+// Static export needs at least one path; "none" renders the 404 page when no update is live.
 export function generateStaticParams() {
-  const slugs = getActiveNuggets().map((n) => ({ slug: n.slug }));
+  const slugs = getActiveUpdates().map((n) => ({ slug: n.slug }));
   return slugs.length ? slugs : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const n = getNugget((await params).slug);
+  const n = getUpdate((await params).slug);
   if (!n) return {};
-  const meta = toolMetadata({ title: `${n.title} | YouTube Daily Nugget`, description: n.summary, path: `/nuggets/${n.slug}` });
+  const meta = toolMetadata({ title: `${n.title} | YouTube Updates`, description: n.summary, path: `${BASE_PATH}/${n.slug}` });
   const images = n.feedImage ? [{ url: n.feedImage, width: 1080, height: 1350, alt: n.title }] : undefined;
   return {
     ...meta,
@@ -28,13 +28,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function NuggetPage({ params }: { params: Promise<{ slug: string }> }) {
-  const n = getNugget((await params).slug);
+export default async function UpdatePage({ params }: { params: Promise<{ slug: string }> }) {
+  const n = getUpdate((await params).slug);
   if (!n) notFound();
-  const others = getActiveNuggets().filter((o) => o.slug !== n.slug).slice(0, 3);
+  const others = getActiveUpdates().filter((o) => o.slug !== n.slug).slice(0, 3);
 
-  const url = `${SITE_URL}/nuggets/${n.slug}`;
-  const text = `${n.title} | Today's YouTube nugget from ViralMoniPoint`;
+  const url = `${SITE_URL}${BASE_PATH}/${n.slug}`;
+  const text = `${n.title} | YouTube update from ViralMoniPoint`;
   const enc = encodeURIComponent;
   const share = [
     { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${text} ${url}`)}` },
@@ -51,11 +51,11 @@ export default async function NuggetPage({ params }: { params: Promise<{ slug: s
       <main className="mx-auto max-w-[1120px] px-5 pb-20 pt-10 sm:pt-14">
         <article data-expires={n.expires} data-expired-redirect className="mx-auto grid max-w-[1000px] gap-10 md:grid-cols-[minmax(0,1fr)_340px]">
           <div>
-            <Link href="/nuggets" className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-grey no-underline hover:text-ink">
-              <Icon name="arrow" className="size-4 rotate-180" /> All daily nuggets
+            <Link href={BASE_PATH} className="mb-6 inline-flex items-center gap-1.5 text-sm font-bold text-grey no-underline hover:text-ink">
+              <Icon name="arrow" className="size-4 rotate-180" /> All YouTube updates
             </Link>
             <p className="mb-3 flex flex-wrap items-center gap-2 text-[12.5px] font-bold text-grey">
-              <span className="rounded-full bg-yellow px-2.5 py-1 text-ink">Daily Nugget</span>
+              <span className="rounded-full bg-yellow px-2.5 py-1 text-ink">YouTube Update</span>
               <span className="rounded-full border border-line-strong px-2.5 py-1">{n.category}</span>
               <time dateTime={n.date}>{formatDate(n.date)}</time>
             </p>
@@ -79,7 +79,7 @@ export default async function NuggetPage({ params }: { params: Promise<{ slug: s
               // eslint-disable-next-line @next/next/no-img-element
               <img src={n.feedImage} alt={n.title} width={1080} height={1350} className="mb-5 h-auto w-full rounded-2xl shadow-[0_20px_40px_-24px_rgba(11,11,12,0.6)]" />
             )}
-            <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.2em] text-ink">Share this nugget</p>
+            <p className="mb-3 font-display text-xs font-bold uppercase tracking-[0.2em] text-ink">Share this update</p>
             <div className="mb-5 flex flex-wrap gap-2">
               {share.map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener" className={btn}>
@@ -109,11 +109,11 @@ export default async function NuggetPage({ params }: { params: Promise<{ slug: s
 
         {others.length > 0 && (
           <section className="mx-auto mt-14 max-w-[1000px] border-t border-line pt-8">
-            <h2 className="mb-4 font-display text-xl font-black text-ink">More nuggets</h2>
+            <h2 className="mb-4 font-display text-xl font-black text-ink">More updates</h2>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {others.map((o) => (
                 <li key={o.slug} data-expires={o.expires}>
-                  <Link href={`/nuggets/${o.slug}`} className="font-bold text-ink underline decoration-yellow-deep decoration-2 underline-offset-4 hover:bg-yellow-soft">
+                  <Link href={`${BASE_PATH}/${o.slug}`} className="font-bold text-ink underline decoration-yellow-deep decoration-2 underline-offset-4 hover:bg-yellow-soft">
                     {o.title}
                   </Link>{" "}
                   <span className="text-sm text-grey">· {formatDate(o.date)}</span>

@@ -27,7 +27,11 @@ export function CourseCard({ course }: { course: CourseMeta }) {
         </h3>
         <p className="m-0 line-clamp-3 flex-1 text-[13.5px] leading-normal text-grey">{course.summary}</p>
         <div className="flex items-end justify-between gap-3 border-t border-line pt-3">
-          <span className="font-num text-[22px] font-black tracking-[-0.02em] text-ink tabular">{formatUSD(course.priceUSD)}</span>
+          <span className="font-num text-[22px] font-black tracking-[-0.02em] text-ink tabular">
+            {formatUSD(course.priceUSD)}
+            {course.priceUnit && <span className="font-sans text-[13px] font-bold tracking-normal text-grey">{course.priceUnit}</span>}
+            {course.priceDetail && <span className="block font-sans text-[11.5px] font-semibold tracking-normal text-grey">{course.priceDetail}</span>}
+          </span>
           <Link href={`/courses/${course.slug}`} className="text-[13px] font-extrabold text-grey no-underline hover:text-ink">
             Details
           </Link>

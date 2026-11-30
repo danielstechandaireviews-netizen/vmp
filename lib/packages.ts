@@ -19,7 +19,7 @@ export const PACKAGES: Record<PackageKey, Package> = {
   longForm: {
     name: "Long-Form Monetization — Faceless AI Niche",
     price: "$280",
-    priceNote: "full 3-month plan · was $350",
+    priceNote: "per month for 3 months ($840 total) · was $350/month",
     pitch:
       "We build and run a faceless long-form channel for you: niche research, 2 videos a week, a daily Short, editing, posting and monthly reports, backed by our Work-Until-Eligible commitment.",
   },
