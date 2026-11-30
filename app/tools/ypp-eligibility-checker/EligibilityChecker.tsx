@@ -22,8 +22,8 @@ const TIER_TEXT = {
   0: { value: "Not yet eligible", detail: "You haven't reached either YouTube Partner Program tier yet." },
 } as const;
 
-// Where each bottleneck points: watch hours → Watch Hours Only, Shorts → Shorts Monetization.
-const CTA_FOR: Record<Metric, PackageKey> = { watchHours: "watchHours", shortsViews: "shorts", subs: "longForm" };
+// Where each bottleneck points: watch hours → Watch Hours Only, Shorts → Long-Form, subscribers → Subscriber Growth.
+const CTA_FOR: Record<Metric, PackageKey> = { watchHours: "watchHours", shortsViews: "longForm", subs: "subscribers" };
 
 function Bar({ value, target, tier1, met }: { value: number; target: number; tier1: number; met: boolean }) {
   const pct = Math.min(100, (Math.max(0, value) / target) * 100);

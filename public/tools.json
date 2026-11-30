@@ -46,7 +46,7 @@
       "description": "Work out the daily Shorts views you need to hit the 90-day threshold.",
       "category": "monetization",
       "icon": "bolt",
-      "cta": "shorts",
+      "cta": "longForm",
       "live": false
     },
     {
@@ -208,7 +208,7 @@
       "description": "Convert word count to video length, and video length to word count.",
       "category": "setup-utility",
       "icon": "timer",
-      "cta": "shorts",
+      "cta": "longForm",
       "live": false
     }
   ]

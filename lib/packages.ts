@@ -1,4 +1,4 @@
-export type PackageKey = "watchHours" | "longForm" | "shorts";
+export type PackageKey = "watchHours" | "longForm" | "subscribers";
 
 export type Package = {
   name: string;
@@ -23,12 +23,12 @@ export const PACKAGES: Record<PackageKey, Package> = {
     pitch:
       "We build and run a faceless long-form channel for you: niche research, 2 videos a week, a daily Short, editing, posting and monthly reports, backed by our Work-Until-Eligible commitment.",
   },
-  shorts: {
-    name: "Shorts Monetization — Faceless AI Niche",
-    price: "$1,100",
-    priceNote: "one-time · 3-month plan paid upfront",
+  subscribers: {
+    name: "Subscriber Growth — Real Subscribers",
+    price: "$150",
+    priceNote: "for 1,000 subscribers · or $75 for 500 · delivered over 1 month",
     pitch:
-      "A fully automated Shorts system in one niche: channel setup, AI script, voice and edit templates, your first batch produced and scheduled, and a hand-off guide.",
+      "Real subscribers from targeted promotion of your videos to viewers in your niche, arriving gradually over a month so they stay. No bots or fake accounts.",
   },
 };
 
