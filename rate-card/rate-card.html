@@ -40,11 +40,11 @@
   /* Sale banner */
   .sale-note .pill{background:var(--red);color:#fff;font-family:'Montserrat';font-weight:800;font-size:6.3pt;letter-spacing:.06em;padding:.5mm 1.6mm;border-radius:1.2mm;margin-right:1mm;}
   .sale-note b{color:var(--ink);}
-  /* Standard version (rate-card.html?standard): no Black Friday column or note. */
+  /* Standard version (rate-card.html?standard): no Christmas column or note. */
   .std-only{display:none;}
   body.standard .std-only{display:inline;}
   body.standard p.std-only{display:block;}
-  body.standard .bfc{display:none;}
+  body.standard .salec{display:none;}
   body.standard td.svc{width:27%;}
   body.standard td.price{width:16%;}
   .sale{display:flex;align-items:center;gap:3mm;background:var(--yellow-soft);border:0.3mm solid #f2d97a;border-radius:3mm;padding:2.2mm 3.5mm;font-size:8pt;}
@@ -64,7 +64,7 @@
   td.price{white-space:nowrap;width:15%;}
   .reg{font-family:'Montserrat';font-weight:800;font-size:11pt;}
   .unit{display:block;font-size:6.8pt;color:var(--grey);font-weight:600;}
-  .bf{font-family:'Montserrat';font-weight:900;font-size:13pt;color:var(--ink);background:var(--yellow);border-radius:1.5mm;padding:0 1.6mm;}
+  .sp{font-family:'Montserrat';font-weight:900;font-size:13pt;color:var(--ink);background:var(--yellow);border-radius:1.5mm;padding:0 1.6mm;}
   .off{display:block;margin-top:1mm;font-size:6.8pt;font-weight:800;color:var(--red);}
   .muted{color:var(--grey-dim);font-weight:700;font-size:8pt;}
   .tier{display:flex;justify-content:flex-end;align-items:baseline;gap:1.5mm;}
@@ -113,7 +113,7 @@
     </div>
     <div class="title">
       <h1>Rate Card</h1>
-      <p>YouTube monetization, video production &amp; growth · Prices in USD · Nov 2026</p>
+      <p>YouTube monetization, video production &amp; growth · Prices in USD · Dec 2026</p>
     </div>
   </div>
   <div class="contact">
@@ -125,33 +125,31 @@
 
 <main>
   <section>
-    <div class="sec-head"><span class="n">01</span><h2>Monetization Packages</h2><p class="std-only">Built around YouTube Partner Program eligibility</p><p class="sale-note bfc"><span class="pill">BLACK FRIDAY</span> Sale prices valid until <b>Dec 1, 2026</b>, then regular prices apply</p></div>
+    <div class="sec-head"><span class="n">01</span><h2>Monetization Packages</h2><p class="std-only">Built around YouTube Partner Program eligibility</p><p class="sale-note salec"><span class="pill">CHRISTMAS</span> Christmas prices valid for the <b>Christmas season</b>, then regular prices apply</p></div>
     <table>
-      <thead><tr><th>Package</th><th>What's included</th><th class="r"><span class="bfc">Regular</span><span class="std-only">Price</span></th><th class="r bfc">Black Friday</th></tr></thead>
+      <thead><tr><th>Package</th><th>What's included</th><th class="r"><span class="salec">Regular</span><span class="std-only">Price</span></th><th class="r salec">Christmas</th></tr></thead>
       <tbody>
         <tr>
           <td class="svc"><strong>Watch Hours Only</strong><span>1-month plan · one-time fee</span></td>
           <td class="inc"><ul><li>Personalized watch-hour strategy session</li><li>Retention-focused content calendar</li><li>Written action plan + free Shorts tutorial series</li></ul></td>
           <td class="price r">
-            <div class="tier"><i>4K</i><span class="reg">$300</span></div>
             <div class="tier"><i>8K</i><span class="reg">$500</span></div>
           </td>
-          <td class="price r bfc">
-            <div class="tier"><span class="bf">$200</span></div><span class="off">33% OFF</span>
-            <div class="tier"><span class="bf">$300</span></div><span class="off">40% OFF</span>
+          <td class="price r salec">
+            <div class="tier"><span class="sp">$300</span></div><span class="off">40% OFF</span>
           </td>
         </tr>
         <tr>
           <td class="svc"><strong>Long-Form Monetization</strong><span>Faceless AI niche · done for you · 3 months</span></td>
           <td class="inc"><ul><li>Niche research &amp; channel setup</li><li>2 long-form videos per week + a daily 1-minute Short (Mon–Sat)</li><li>Creation, editing, posting, strategy &amp; monthly report · Work-Until-Eligible commitment</li></ul></td>
           <td class="price r"><span class="reg">$350</span><span class="unit">per month × 3 months<br>($1,050 total)</span></td>
-          <td class="price r bfc"><span class="bf">$280</span><span class="unit">per month × 3<br>($840 total)</span><span class="off">20% OFF</span></td>
+          <td class="price r salec"><span class="sp">$280</span><span class="unit">per month × 3<br>($840 total)</span><span class="off">20% OFF</span></td>
         </tr>
         <tr>
           <td class="svc"><strong>Subscriber Growth</strong><span>Real subscribers · delivered over 1 month</span></td>
           <td class="inc"><ul><li>Targeted promotion to real viewers in your niche</li><li>Gradual inflow over 1 month, not in a day</li><li>No bots or fake accounts · progress updates</li></ul></td>
           <td class="price r"><span class="reg">$150</span><span class="unit">1,000 subscribers<br>$75 for 500</span></td>
-          <td class="price r bfc"><span class="muted">No change</span></td>
+          <td class="price r salec"><span class="muted">No change</span></td>
         </tr>
       </tbody>
     </table>
@@ -195,7 +193,7 @@
         <ul>
           <li><span><strong>50% off</strong> any course or service for creators in Nigeria, Pakistan &amp; other countries facing hardship. Ask on WhatsApp.</span></li>
           <li><span><strong>Free 15-minute discovery call</strong> before every package. You always keep full channel ownership.</span></li>
-          <li><span><strong>Feb 1, 2027:</strong> new applicants need 8,000 watch hours or 20M Shorts views. Apply before the end of December.</span></li>
+          <li><span><strong>Feb 1, 2027:</strong> new applicants need 8,000 watch hours or 20M Shorts views. Our packages are built for the new target.</span></li>
           
         </ul>
       </div>

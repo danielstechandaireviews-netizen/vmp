@@ -11,10 +11,10 @@ export type Package = {
 export const PACKAGES: Record<PackageKey, Package> = {
   watchHours: {
     name: "Watch Hours Only",
-    price: "$200",
-    priceNote: "one-time · 4K hours (8K: $300) · was $300",
+    price: "$300",
+    priceNote: "one-time · 8K watch hours · Christmas price, was $500",
     pitch:
-      "A personalized watch-hour strategy, a retention-focused content calendar and a written action plan, built to close the gap to 4,000 hours before the Feb 1, 2027 change.",
+      "A personalized watch-hour strategy, a retention-focused content calendar and a written action plan, built to close the gap to the 8,000 hours YouTube requires from Feb 1, 2027.",
   },
   longForm: {
     name: "Long-Form Monetization — Faceless AI Niche",

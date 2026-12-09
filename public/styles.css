@@ -51,8 +51,14 @@
     padding-top:env(safe-area-inset-top,0px);
   }
   .navbar{display:flex;align-items:center;justify-content:space-between;padding-block:12px;}
-  nav.links{display:flex;gap:28px;align-items:center;}
-  nav.links a{font-size:14px;font-weight:700;color:var(--grey);text-decoration:none;}
+  nav.links{display:flex;gap:22px;align-items:center;}
+  nav.links a{font-size:14px;font-weight:700;color:var(--grey);text-decoration:none;white-space:nowrap;}
+  .nav-cta .btn{white-space:nowrap;}
+  /* Mid-width screens: drop the on-page jump links so the menu stays on one line. */
+  @media (min-width:861px) and (max-width:1480px){
+    nav.links{gap:16px;}
+    nav.links a[href="#why-now"], nav.links a[href="#how"]{display:none;}
+  }
   nav.links a:hover{color:var(--ink);}
   .nav-cta{display:flex;align-items:center;gap:12px;}
   #navToggle{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer;}
@@ -182,6 +188,7 @@
   .promo-group a b{color:var(--yellow);font-weight:800;}
   .promo-bar .pill{background:var(--red);color:#fff;font-family:'Montserrat';font-weight:800;font-size:10.5px;letter-spacing:0.1em;padding:4px 9px;border-radius:999px;flex:none;}
   .promo-bar .pill-y{background:var(--yellow);color:var(--ink);}
+  .promo-bar .pill-g{background:#0f6b45;color:#fff;}
   .promo-bar .go{color:var(--yellow);font-weight:800;}
   .promo-group a:hover .go{text-decoration:underline;}
   @keyframes promo-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
@@ -198,8 +205,16 @@
   .pc-track{display:flex;transition:transform .45s ease;}
   .pc-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 30px;min-height:170px;position:relative;overflow:hidden;}
   .pc-slide[hidden]{display:none;}
-  .pc-bf{background:var(--ink);color:#fff;}
-  .pc-bf::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--red);opacity:.18;}
+  /* Christmas slide: light cream card with a candy-cane edge and snowflakes. */
+  .pc-xmas{background:radial-gradient(420px 220px at 100% 0%,rgba(228,22,27,.10),transparent 70%),radial-gradient(380px 200px at 0% 100%,rgba(15,107,69,.10),transparent 70%),#fffdf9;color:var(--ink);border:2px solid var(--ink);border-radius:20px;}
+  .pc-xmas::before{content:"❄  ❅  ❄";position:absolute;right:26px;top:10px;font-size:30px;letter-spacing:6px;color:rgba(228,22,27,.16);pointer-events:none;}
+  .pc-xmas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px);}
+  .pc-xmas .pc-kicker{color:var(--red);}
+  .pc-xmas .pc-deals{color:var(--grey);}
+  .pc-xmas .pc-deals b{color:var(--ink);}
+  .pc-xmas .pc-deals span{color:var(--red);}
+  .pc-xmas .pc-ghost{color:var(--ink);border-color:var(--ink);}
+  .pc-xmas .pc-ghost:hover{background:var(--ink);color:#fff;}
   .pc-hardship{background:var(--yellow);color:var(--ink);}
   .pc-hardship::before{content:"";position:absolute;right:-50px;bottom:-90px;width:240px;height:240px;border-radius:50%;background:var(--ink);opacity:.08;}
   .pc-copy{position:relative;max-width:640px;}

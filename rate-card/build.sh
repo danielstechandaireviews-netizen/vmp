@@ -1,6 +1,6 @@
 #!/bin/sh
 # Renders rate-card/rate-card.html to two PDFs with Microsoft Edge (headless):
-#   public/rate-card.pdf           with the Black Friday column
+#   public/rate-card.pdf           with the Christmas column
 #   public/rate-card-standard.pdf  regular prices only (?standard)
 # Run from the project root: sh rate-card/build.sh
 EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
