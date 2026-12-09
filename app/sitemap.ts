@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getAllCourses().map((c) => ({ url: `${SITE_URL}/courses/${c.slug}`, priority: 0.8 })),
     { url: `${SITE_URL}/youtube-updates`, changeFrequency: "daily", priority: 0.8 },
     ...getActiveUpdates().map((n) => ({ url: `${SITE_URL}/youtube-updates/${n.slug}`, lastModified: n.date, priority: 0.6 })),
+    { url: `${SITE_URL}/hall-of-fame`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/blog`, priority: 0.8 },
     ...getAllPosts().map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.date, priority: 0.7 })),
     { url: `${SITE_URL}/partners`, priority: 0.4 },

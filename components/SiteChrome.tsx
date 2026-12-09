@@ -30,6 +30,7 @@ const NAV = [
   { href: "/courses", label: "Courses", wide: false },
   { href: PACKAGES_URL, label: "Price", wide: true },
   { href: "/youtube-updates", label: "YouTube Updates", wide: true },
+  { href: "/hall-of-fame", label: "Hall of Fame", wide: true },
   { href: "/blog", label: "Blog", wide: true },
 ];
 
@@ -67,6 +68,7 @@ export function SiteFooter() {
             <Link href={PACKAGES_URL} className="text-[#c9c9cf] no-underline hover:text-yellow">Price</Link>
             <Link href="/blog" className="text-[#c9c9cf] no-underline hover:text-yellow">Blog</Link>
             <Link href="/youtube-updates" className="text-[#c9c9cf] no-underline hover:text-yellow">YouTube Updates</Link>
+            <Link href="/hall-of-fame" className="text-[#c9c9cf] no-underline hover:text-yellow">Hall of Fame</Link>
             <a href="/partners" className="text-[#c9c9cf] no-underline hover:text-yellow">Partners</a>
             <Link href="/privacy" className="text-[#c9c9cf] no-underline hover:text-yellow">Privacy Policy</Link>
           </div>
