@@ -4,7 +4,7 @@ import { CourseCard } from "@/components/CourseCard";
 import { Icon } from "@/components/Icon";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { toolMetadata } from "@/components/ToolLayout";
-import { formatUSD, getAllCourses, getCourse, KIND_LABEL } from "@/lib/courses";
+import { formatUSD, getAllCourses, getCourse, KIND_LABEL, buyLabel, sellsOnWhatsApp } from "@/lib/courses";
 import { SITE_URL } from "@/lib/packages";
 
 export const dynamicParams = false;
@@ -42,7 +42,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       rel="noopener"
       className={`inline-flex items-center justify-center gap-2 rounded-[10px] bg-yellow px-5 py-3.5 text-[15px] font-extrabold text-ink no-underline hover:bg-yellow-deep ${full ? "w-full" : ""}`}
     >
-      Buy on Selfany <Icon name="arrow" className="size-4" />
+      {buyLabel(course)} <Icon name="arrow" className="size-4" />
     </a>
   );
 
@@ -78,12 +78,18 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               {course.priceUnit && <span className="font-sans text-[16px] font-bold tracking-normal text-white">{course.priceUnit}</span>}
             </p>
             {course.priceDetail && <p className="mb-1 text-[14px] font-bold text-white">{course.priceDetail}</p>}
-            <p className="mb-5 text-[13px] text-[#9a9aa2]">Pay in USD or your local currency at checkout</p>
+            <p className="mb-5 text-[13px] text-[#9a9aa2]">{sellsOnWhatsApp(course) ? "Message us and we'll send your payment details" : "Pay in USD or your local currency at checkout"}</p>
             <BuyButton full />
             <ul className="mb-1 mt-5 flex list-none flex-col gap-2.5 p-0 text-[13.5px] text-[#ececf0]">
-              <li className="flex gap-2"><span className="text-yellow">✓</span> Secure checkout on our Selfany store</li>
-              <li className="flex gap-2"><span className="text-yellow">✓</span> 100+ payment methods</li>
-              <li className="flex gap-2"><span className="text-yellow">✓</span> {course.kind === "course" ? "Instant access after payment" : "We'll be in touch to get started"}</li>
+              {sellsOnWhatsApp(course) ? (
+                <li className="flex gap-2"><span className="text-yellow">✓</span> Enroll directly with our team on WhatsApp</li>
+              ) : (
+                <>
+                  <li className="flex gap-2"><span className="text-yellow">✓</span> Secure checkout on our Selfany store</li>
+                  <li className="flex gap-2"><span className="text-yellow">✓</span> 100+ payment methods</li>
+                </>
+              )}
+              <li className="flex gap-2"><span className="text-yellow">✓</span> {sellsOnWhatsApp(course) ? "Access sent once payment is confirmed" : course.kind === "course" ? "Instant access after payment" : "We'll be in touch to get started"}</li>
             </ul>
           </aside>
         </div>

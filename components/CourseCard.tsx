@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { formatUSD, KIND_LABEL, type CourseMeta } from "@/lib/courses";
+import { buyLabel, formatUSD, KIND_LABEL, type CourseMeta } from "@/lib/courses";
 
 export function CourseCard({ course }: { course: CourseMeta }) {
   return (
@@ -42,7 +42,7 @@ export function CourseCard({ course }: { course: CourseMeta }) {
           rel="noopener"
           className="inline-flex items-center justify-center gap-2 rounded-[10px] bg-yellow px-4 py-3 text-[14px] font-extrabold text-ink no-underline hover:bg-yellow-deep"
         >
-          Buy on Selfany <Icon name="arrow" className="size-4" />
+          {buyLabel(course)} <Icon name="arrow" className="size-4" />
         </a>
       </div>
     </article>

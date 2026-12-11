@@ -6,11 +6,24 @@ import { marked } from "marked";
 // Products sold on our Selfany store, one Markdown file each in content/courses/.
 // The file name is the URL slug: content/courses/foo.md -> /courses/foo.
 // Front matter: title, kind (course | service), order, priceUSD, image, selfany (product URL), summary,
+// The "selfany" link may instead be a WhatsApp link (https://wa.me/...) for a product not yet on the store.
 // and optionally priceUnit ("/month") and priceDetail ("for 3 months · $840 total") for recurring prices.
 
 const DIR = path.join(process.cwd(), "content", "courses");
 
 export const STORE_URL = "https://viralmonipoint.selfany.com/";
+export const WHATSAPP_URL = "https://wa.me/";
+
+/** True when the product is bought by messaging us on WhatsApp instead of the Selfany store. */
+export function sellsOnWhatsApp(course: { selfany: string }): boolean {
+  return course.selfany.startsWith(WHATSAPP_URL);
+}
+
+/** The label of a product's buy button. */
+export function buyLabel(course: { selfany: string; kind: CourseKind }): string {
+  if (!sellsOnWhatsApp(course)) return "Buy on Selfany";
+  return course.kind === "course" ? "Enroll on WhatsApp" : "Order on WhatsApp";
+}
 
 export type CourseKind = "course" | "service";
 
@@ -38,8 +51,8 @@ function read(slug: string): { meta: CourseMeta; body: string } {
       throw new Error(`content/courses/${slug}.md is missing "${field}" in its front matter`);
     }
   }
-  if (!String(data.selfany).startsWith(STORE_URL)) {
-    throw new Error(`content/courses/${slug}.md: "selfany" must be a product URL on ${STORE_URL}`);
+  if (!String(data.selfany).startsWith(STORE_URL) && !String(data.selfany).startsWith(WHATSAPP_URL)) {
+    throw new Error(`content/courses/${slug}.md: "selfany" must be a product URL on ${STORE_URL} or a ${WHATSAPP_URL} link`);
   }
   return {
     meta: {
