@@ -5,7 +5,11 @@
     "url": "https://www.youtube.com/@SeeBeyondTheMind",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/seebeyondthemind.jpg"
+    "avatar": "/hall-of-fame/seebeyondthemind.jpg",
+    "subscribers": 403,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   },
   {
     "channel": "AI made simple",
@@ -13,7 +17,11 @@
     "url": "https://www.youtube.com/@AI_madesimple_4u",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/ai_madesimple_4u.jpg"
+    "avatar": "/hall-of-fame/ai_madesimple_4u.jpg",
+    "subscribers": 573,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   },
   {
     "channel": "Ctrl+Alt+Wealth",
@@ -21,7 +29,11 @@
     "url": "https://www.youtube.com/@CtrlAltWealthTech",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/ctrlaltwealthtech.jpg"
+    "avatar": "/hall-of-fame/ctrlaltwealthtech.jpg",
+    "subscribers": 531,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   },
   {
     "channel": "Joy Anwulika",
@@ -29,7 +41,11 @@
     "url": "https://www.youtube.com/@BumpChronicleStories",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/bumpchroniclestories.jpg"
+    "avatar": "/hall-of-fame/bumpchroniclestories.jpg",
+    "subscribers": 466,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   },
   {
     "channel": "WealthPilot AI",
@@ -37,7 +53,11 @@
     "url": "https://www.youtube.com/@WealthPilotAIs",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/wealthpilotais.jpg"
+    "avatar": "/hall-of-fame/wealthpilotais.jpg",
+    "subscribers": 539,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   },
   {
     "channel": "Euphemia Okagu",
@@ -45,7 +65,11 @@
     "url": "https://www.youtube.com/@anayookagu",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/anayookagu.jpg"
+    "avatar": "/hall-of-fame/anayookagu.jpg",
+    "subscribers": 836,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   },
   {
     "channel": "PRAY THROUGH IT NOW",
@@ -53,6 +77,10 @@
     "url": "https://www.youtube.com/@PrayingThroughItNow",
     "category": "hours",
     "date": "2026-12-11",
-    "avatar": "/hall-of-fame/prayingthroughitnow.jpg"
+    "avatar": "/hall-of-fame/prayingthroughitnow.jpg",
+    "subscribers": 478,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
   }
 ]
