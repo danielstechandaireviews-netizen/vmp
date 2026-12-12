@@ -756,10 +756,12 @@
 
   /* ---------- Testimonials: road to monetization ---------- */
   .r-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
-  .r-count{background:var(--ink);color:#fff;border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .r-count{grid-column:span var(--span,1);background:var(--ink);color:#fff;border-radius:18px;padding:24px 26px;display:flex;align-items:center;gap:28px;}
+  .r-num{display:flex;flex-direction:column;gap:6px;flex:none;}
+  .r-more{display:flex;flex-direction:column;gap:6px;max-width:420px;}
   .r-count b{font-family:'Montserrat';font-weight:900;font-size:72px;line-height:.9;color:var(--yellow);}
   .r-count span{font-family:'Montserrat';font-weight:800;font-size:18px;line-height:1.25;}
-  .r-count small{margin-top:6px;font-size:13px;line-height:1.5;color:#c9c9cf;}
+  .r-count small{font-size:14px;line-height:1.5;color:#c9c9cf;}
   .r-count a{margin-top:10px;color:var(--yellow);font-weight:800;font-size:14px;text-decoration:none;}
   .r-count a:hover{text-decoration:underline;}
   .r-card{display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--line-strong);border-radius:18px;padding:18px 16px 16px;text-decoration:none;color:var(--text);transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;}
@@ -782,7 +784,9 @@
   .ms .bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--yellow-deep),var(--yellow));}
   .r-note{margin:14px 0 52px;font-size:12.5px;color:var(--grey-dim);}
   .t-sub{font-family:'Montserrat';font-weight:900;font-size:22px;color:var(--ink);margin:0 0 18px;}
-  @media (max-width:1000px){ .r-wall{grid-template-columns:repeat(2,minmax(0,1fr));} .r-count{grid-column:1 / -1;} }
+  @media (max-width:1000px){ .r-wall{grid-template-columns:repeat(2,minmax(0,1fr));} .r-count{grid-column:1 / -1;flex-direction:column;align-items:flex-start;gap:10px;} }
+  .ms em.tier{background:rgba(11,138,79,.10);color:var(--green);}
+  .ms em.tier.t8{background:var(--ink);color:var(--yellow);}
   @media (max-width:560px){ .r-wall{grid-template-columns:1fr;} }
 
   /* ---------- Diaspora: a channel is a digital asset ---------- */

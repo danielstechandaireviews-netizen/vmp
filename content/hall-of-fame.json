@@ -1,5 +1,33 @@
 [
   {
+    "channel": "The Income Shift",
+    "handle": "@Theincomeshift-ca",
+    "url": "https://www.youtube.com/@Theincomeshift-ca",
+    "category": "hours",
+    "date": "2026-12-12",
+    "avatar": "/hall-of-fame/theincomeshift-ca.jpg",
+    "subscribers": 665,
+    "subsAsOf": "2026-12-12",
+    "ypp": false,
+    "monetized": false,
+    "watchHours": 8900,
+    "stat": "8.9K hours · 8K+"
+  },
+  {
+    "channel": "Dailygraceprayers",
+    "handle": "@MiriamObodoechi",
+    "url": "https://www.youtube.com/@MiriamObodoechi",
+    "category": "hours",
+    "date": "2026-12-12",
+    "avatar": "/hall-of-fame/miriamobodoechi.jpg",
+    "subscribers": 611,
+    "subsAsOf": "2026-12-12",
+    "ypp": false,
+    "monetized": false,
+    "watchHours": 5600,
+    "stat": "5.6K hours · 4K+"
+  },
+  {
     "channel": "Beyond the Mind",
     "handle": "@SeeBeyondTheMind",
     "url": "https://www.youtube.com/@SeeBeyondTheMind",
@@ -9,7 +37,9 @@
     "subscribers": 403,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 4500,
+    "stat": "4.5K hours · 4K+"
   },
   {
     "channel": "AI made simple",
@@ -21,7 +51,9 @@
     "subscribers": 573,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 5400,
+    "stat": "5.4K hours · 4K+"
   },
   {
     "channel": "Ctrl+Alt+Wealth",
@@ -33,7 +65,9 @@
     "subscribers": 531,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 10900,
+    "stat": "10.9K hours · 8K+"
   },
   {
     "channel": "Joy Anwulika",
@@ -45,7 +79,9 @@
     "subscribers": 466,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 6300,
+    "stat": "6.3K hours · 4K+"
   },
   {
     "channel": "WealthPilot AI",
@@ -57,7 +93,9 @@
     "subscribers": 539,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 4100,
+    "stat": "4.1K hours · 4K+"
   },
   {
     "channel": "Euphemia Okagu",
@@ -69,7 +107,9 @@
     "subscribers": 836,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 7400,
+    "stat": "7.4K hours · 4K+"
   },
   {
     "channel": "PRAY THROUGH IT NOW",
@@ -81,6 +121,8 @@
     "subscribers": 478,
     "subsAsOf": "2026-12-11",
     "ypp": false,
-    "monetized": false
+    "monetized": false,
+    "watchHours": 8400,
+    "stat": "8.4K hours · 8K+"
   }
 ]
