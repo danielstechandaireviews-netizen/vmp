@@ -1,5 +1,18 @@
 [
   {
+    "channel": "Euphemia Okagu",
+    "handle": "@anayookagu",
+    "url": "https://www.youtube.com/@anayookagu",
+    "category": "subs",
+    "date": "2026-12-13",
+    "avatar": "/hall-of-fame/anayookagu.jpg",
+    "stat": "1.18K subs · YPP eligible",
+    "subscribers": 836,
+    "subsAsOf": "2026-12-11",
+    "ypp": false,
+    "monetized": false
+  },
+  {
     "channel": "The Income Shift",
     "handle": "@Theincomeshift-ca",
     "url": "https://www.youtube.com/@Theincomeshift-ca",
@@ -20,8 +33,8 @@
     "category": "hours",
     "date": "2026-12-12",
     "avatar": "/hall-of-fame/miriamobodoechi.jpg",
-    "subscribers": 611,
-    "subsAsOf": "2026-12-12",
+    "subscribers": 574,
+    "subsAsOf": "2026-12-14",
     "ypp": false,
     "monetized": false,
     "watchHours": 5600,
@@ -34,8 +47,8 @@
     "category": "hours",
     "date": "2026-12-11",
     "avatar": "/hall-of-fame/seebeyondthemind.jpg",
-    "subscribers": 403,
-    "subsAsOf": "2026-12-11",
+    "subscribers": 770,
+    "subsAsOf": "2026-12-14",
     "ypp": false,
     "monetized": false,
     "watchHours": 4500,
@@ -76,8 +89,8 @@
     "category": "hours",
     "date": "2026-12-11",
     "avatar": "/hall-of-fame/bumpchroniclestories.jpg",
-    "subscribers": 466,
-    "subsAsOf": "2026-12-11",
+    "subscribers": 490,
+    "subsAsOf": "2026-12-14",
     "ypp": false,
     "monetized": false,
     "watchHours": 6300,
@@ -104,12 +117,13 @@
     "category": "hours",
     "date": "2026-12-11",
     "avatar": "/hall-of-fame/anayookagu.jpg",
-    "subscribers": 836,
-    "subsAsOf": "2026-12-11",
+    "subscribers": 1180,
+    "subsAsOf": "2026-12-14",
     "ypp": false,
     "monetized": false,
     "watchHours": 7400,
-    "stat": "7.4K hours · 4K+"
+    "stat": "7.4K hours · 4K+",
+    "yppEligible": true
   },
   {
     "channel": "PRAY THROUGH IT NOW",
@@ -118,11 +132,12 @@
     "category": "hours",
     "date": "2026-12-11",
     "avatar": "/hall-of-fame/prayingthroughitnow.jpg",
-    "subscribers": 478,
-    "subsAsOf": "2026-12-11",
+    "subscribers": 842,
+    "subsAsOf": "2026-12-14",
     "ypp": false,
     "monetized": false,
     "watchHours": 8400,
-    "stat": "8.4K hours · 8K+"
+    "stat": "8.4K hours · 8K+",
+    "yppEligible": true
   }
 ]
