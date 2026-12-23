@@ -25,8 +25,8 @@ export const PACKAGES: Record<PackageKey, Package> = {
   },
   subscribers: {
     name: "Subscriber Growth — Real Subscribers",
-    price: "$150",
-    priceNote: "for 1,000 subscribers · or $75 for 500 · delivered over 1 month",
+    price: "$220",
+    priceNote: "for 1,000 subscribers · or $120 for 500 · delivered over 1 month",
     pitch:
       "Real subscribers from targeted promotion of your videos to viewers in your niche, arriving gradually over a month so they stay. No bots or fake accounts.",
   },
