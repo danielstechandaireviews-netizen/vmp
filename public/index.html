@@ -35,7 +35,7 @@
 <meta name="theme-color" content="#FFC400">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -92,6 +92,23 @@
 </header>
 
 <main id="top">
+
+<!-- CHRISTMAS GREETING (hides itself after 26 Dec 2026) -->
+  <section class="xmas-hero container" id="xmasHero" aria-label="Merry Christmas from ViralMoniPoint">
+    <div class="xh-card">
+      <picture>
+        <source media="(max-width:700px)" srcset="christmas/santa-900.webp">
+        <img class="xh-photo" src="christmas/santa-1600.webp" alt="Santa Claus laughing and waving in front of a lit Christmas tree" width="1600" height="900" fetchpriority="high">
+      </picture>
+      <div class="xh-copy">
+        <span class="xh-date">🎄 25 December 2026</span>
+        <p class="xh-script">Ho ho ho!</p>
+        <h2 class="xh-title">Merry <em>Christmas!</em></h2>
+        <p class="xh-text">Wishing you and your family a joyful, peaceful and happy Christmas Day. Thank you for growing with us this year!</p>
+        <p class="xh-sign">🎁 With love, <b>the ViralMoniPoint team</b></p>
+      </div>
+    </div>
+  </section>
 
 <!-- PROMO CAROUSEL -->
   <section class="promo-carousel container" aria-roledescription="carousel" aria-label="Current offers">
@@ -1561,5 +1578,36 @@
   })();
 </script>
 <script src="tools-menu.js" defer></script>
+<!-- Christmas: colourful snowfall (stops after 26 Dec 2026, off for reduced motion) -->
+<canvas id="xmasSnow" aria-hidden="true"></canvas>
+<script>
+(function(){
+  var END=new Date(2026,11,27);
+  var hero=document.getElementById('xmasHero');
+  var cv=document.getElementById('xmasSnow');
+  if(new Date()>=END){ if(hero) hero.remove(); cv.remove(); return; }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ cv.remove(); return; }
+  var ctx=cv.getContext('2d'),W,H,dpr,flakes=[];
+  var COLORS=['#FFC400','#E4161B','#22C55E','#38BDF8','#F472B6','#A78BFA','#FB923C','#FFFFFF'];
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function make(top){var r=2+Math.random()*4.5;return{x:Math.random()*W,y:top?-10:Math.random()*H,r:r,c:COLORS[Math.random()*COLORS.length|0],
+    vy:.5+r*.22+Math.random()*.6,sway:Math.random()*Math.PI*2,sw:.6+Math.random()*1.2,rot:Math.random()*6.3,vr:(Math.random()-.5)*.04,star:Math.random()<.35};}
+  function draw(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.fillStyle=f.c;ctx.globalAlpha=.85;
+    if(f.star){ctx.strokeStyle=f.c;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.beginPath();for(var i=0;i<3;i++){var a=i*Math.PI/3;ctx.moveTo(Math.cos(a)*-f.r*1.5,Math.sin(a)*-f.r*1.5);ctx.lineTo(Math.cos(a)*f.r*1.5,Math.sin(a)*f.r*1.5);}ctx.stroke();}
+    else{ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}
+    ctx.restore();}
+  size();
+  var n=Math.round(Math.min(110,W*H/14000));
+  for(var i=0;i<n;i++){flakes.push(make(false));draw(flakes[i]);}
+  addEventListener('resize',size);
+  var last=performance.now();
+  function tick(t){var dt=Math.min((t-last)/16.7,3);last=t;ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];f.sway+=.02*dt;f.y+=f.vy*dt;f.x+=Math.sin(f.sway)*f.sw*.5*dt;f.rot+=f.vr*dt;
+      if(f.y>H+10||f.x<-20||f.x>W+20)flakes[i]=make(true);draw(f);}
+    requestAnimationFrame(tick);}
+  document.addEventListener('visibilitychange',function(){last=performance.now();});
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
