@@ -1578,7 +1578,7 @@
   })();
 </script>
 <script src="tools-menu.js" defer></script>
-<!-- Christmas: colourful snowfall (stops after 26 Dec 2026, off for reduced motion) -->
+<!-- Christmas: colourful snowfall (stops after 26 Dec 2026; gentler for reduced motion; visitors can switch it off) -->
 <canvas id="xmasSnow" aria-hidden="true"></canvas>
 <script>
 (function(){
@@ -1586,22 +1586,27 @@
   var hero=document.getElementById('xmasHero');
   var cv=document.getElementById('xmasSnow');
   if(new Date()>=END){ if(hero) hero.remove(); cv.remove(); return; }
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ cv.remove(); return; }
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var btn=document.createElement('button');btn.type='button';btn.className='xmas-snow-toggle';
+  var off=false;try{off=localStorage.getItem('vmpSnowOff')==='1';}catch(e){}
+  function label(){btn.textContent=off?'❄ Snow on':'❄ Snow off';btn.setAttribute('aria-pressed',off?'true':'false');cv.style.display=off?'none':'';}
+  btn.addEventListener('click',function(){off=!off;try{localStorage.setItem('vmpSnowOff',off?'1':'0');}catch(e){}label();});
+  document.body.appendChild(btn);label();
   var ctx=cv.getContext('2d'),W,H,dpr,flakes=[];
   var COLORS=['#FFC400','#E4161B','#22C55E','#38BDF8','#F472B6','#A78BFA','#FB923C','#FFFFFF'];
   function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   function make(top){var r=2+Math.random()*4.5;return{x:Math.random()*W,y:top?-10:Math.random()*H,r:r,c:COLORS[Math.random()*COLORS.length|0],
-    vy:.5+r*.22+Math.random()*.6,sway:Math.random()*Math.PI*2,sw:.6+Math.random()*1.2,rot:Math.random()*6.3,vr:(Math.random()-.5)*.04,star:Math.random()<.35};}
+    vy:(.5+r*.22+Math.random()*.6)*(calm?.45:1),sway:Math.random()*Math.PI*2,sw:.6+Math.random()*1.2,rot:Math.random()*6.3,vr:(Math.random()-.5)*.04,star:Math.random()<.35};}
   function draw(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.fillStyle=f.c;ctx.globalAlpha=.85;
     if(f.star){ctx.strokeStyle=f.c;ctx.lineWidth=1.4;ctx.lineCap='round';ctx.beginPath();for(var i=0;i<3;i++){var a=i*Math.PI/3;ctx.moveTo(Math.cos(a)*-f.r*1.5,Math.sin(a)*-f.r*1.5);ctx.lineTo(Math.cos(a)*f.r*1.5,Math.sin(a)*f.r*1.5);}ctx.stroke();}
     else{ctx.beginPath();ctx.arc(0,0,f.r,0,6.283);ctx.fill();}
     ctx.restore();}
   size();
-  var n=Math.round(Math.min(110,W*H/14000));
+  var n=Math.round(Math.min(110,W*H/14000)*(calm?.6:1));
   for(var i=0;i<n;i++){flakes.push(make(false));draw(flakes[i]);}
   addEventListener('resize',size);
   var last=performance.now();
-  function tick(t){var dt=Math.min((t-last)/16.7,3);last=t;ctx.clearRect(0,0,W,H);
+  function tick(t){if(off){last=t;requestAnimationFrame(tick);return;}var dt=Math.min((t-last)/16.7,3);last=t;ctx.clearRect(0,0,W,H);
     for(var i=0;i<flakes.length;i++){var f=flakes[i];f.sway+=.02*dt;f.y+=f.vy*dt;f.x+=Math.sin(f.sway)*f.sw*.5*dt;f.rot+=f.vr*dt;
       if(f.y>H+10||f.x<-20||f.x>W+20)flakes[i]=make(true);draw(f);}
     requestAnimationFrame(tick);}
